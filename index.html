@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berfin Karakurt · Web Geliştirici</title>
+<meta name="description" content="Bahçelievler, Yenibosna ve çevresindeki işletmelere telefonda düzgün çalışan, Google'da bulunan web siteleri. Ücretsiz site kontrol raporu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: samimi ama işini bilen; kısa cümleler
+   IDEA: bir "site kontrol raporu" — telefon ekranında işletme sitesi, yanında işaretlenmiş kontrol listesi
+   PICTURE: CSS ile çizilmiş telefon + rapor kartı
+   COLOUR and TYPE: kâğıt beyazı, mürekkep siyahı, tek vurgu canlı mavi #2b50ff; Manrope
+   LAYOUT: hero, hizmetler, nasıl çalışıyorum, işler, hakkımda, iletişim; 700px altında tek sütun */
+:root{--bg:#f4f3ef;--paper:#fff;--ink:#121212;--mut:#5d5b57;--line:#dcdad4;--blue:#2b50ff;--ok:#1f8a4c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,18px)}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:62px}
+.logo{font-weight:800;text-decoration:none;font-size:18px}
+.logo span{color:var(--blue)}
+.nl{display:flex;gap:18px;margin-left:auto;font-size:15px}
+.nl a{text-decoration:none;color:var(--mut)}.nl a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.hero{padding:clamp(40px,7vw,90px) 0 clamp(40px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.04;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+h1 em{font-style:normal;color:var(--blue)}
+.lead{font-size:19px;color:var(--mut);max-width:54ch;margin:0 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.small{font-size:14px;color:var(--mut);margin-top:14px}
+.pic{position:relative;min-height:440px}
+.phone{position:absolute;left:4%;top:0;width:230px;height:440px;border-radius:34px;background:var(--ink);padding:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35)}
+.scr{height:100%;border-radius:24px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.scr .top{height:120px;background:linear-gradient(135deg,#ffd9c7,#ffb59a);padding:14px}
+.scr .top b{display:block;font-size:15px}.scr .top i{display:block;font-style:normal;font-size:11px;opacity:.7}
+.scr .bar{margin:12px 14px 0;height:9px;border-radius:5px;background:#ecebe6}
+.scr .bar.s{width:60%}
+.scr .card{margin:12px 14px 0;height:58px;border-radius:12px;background:#f3f2ee}
+.scr .wa{margin:auto 14px 14px;height:38px;border-radius:19px;background:#25d366;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.rep{position:absolute;right:0;bottom:10px;width:min(270px,62%);background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.25)}
+.rep h3{margin:0 0 10px;font-size:15px}
+.rep li{list-style:none;display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.35;margin-bottom:8px}
+.rep ul{margin:0;padding:0}
+.ck{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ok);color:#fff;font-size:11px;display:grid;place-items:center;margin-top:1px}
+.ck.x{background:#e0452b}
+section{padding:clamp(48px,7vw,96px) 0}
+section.w{background:var(--paper);border-block:1px solid var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--mut);max-width:60ch;margin:0 0 34px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.svc{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px}
+.svc .n{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.svc h3{margin:0 0 8px;font-size:20px}.svc p{margin:0;color:var(--mut);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.step{padding:22px 22px 0 0}
+.step b{display:block;font-size:44px;line-height:1;color:var(--blue);margin-bottom:10px}
+.step h3{margin:0 0 6px;font-size:19px}.step p{margin:0;color:var(--mut);font-size:16px}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.wk{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--paper);display:flex;flex-direction:column;text-decoration:none}
+.wk .im{height:190px;display:grid;place-items:center;font-weight:800;font-size:26px;letter-spacing:-.01em}
+.wk .im.a{background:linear-gradient(135deg,#e9e4da,#cfc6b6);color:#3a332a}
+.wk .im.b{background:linear-gradient(135deg,#151515,#3b3b3b);color:#fff}
+.wk .tx{padding:18px 20px 22px}.wk h3{margin:0 0 6px;font-size:19px}.wk p{margin:0;color:var(--mut);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.tags span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+.facts{display:grid;gap:10px}
+.fact{background:var(--bg);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.fact b{display:block;font-size:15px}.fact span{color:var(--mut);font-size:15px}
+.contact{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px}
+.cl{display:grid;gap:12px;margin-top:20px}
+.cl a{display:flex;gap:12px;align-items:center;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-weight:700}
+.cl small{display:block;font-weight:400;color:var(--mut)}
+form{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:12px}
+label{font-size:14px;font-weight:700}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:110px;resize:vertical}
+footer{padding:28px 0;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:10;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+@media(max-width:860px){.grid3,.steps{grid-template-columns:1fr}.step{padding:22px 0 0;border-bottom:1px solid var(--line);padding-bottom:20px}.work,.about,.contact{grid-template-columns:1fr}.nl{display:none}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.pic{min-height:420px;max-width:420px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:no-preference){.rep{animation:up .8s ease-out both .2s}@keyframes up{from{opacity:0;transform:translateY(16px)}}}
+</style>
+</head>
+<body>
+<!--
+  ================== SADECE BURAYI DÜZENLE ==================
+  Aşağıdaki iki satırdaki telefon numarasını kendi numaranla değiştir.
+  TELEFON: ekranda görünen hâli          -> 0 535 045 17 06
+  WHATSAPP: başında 90, boşluksuz hâli   -> 905350451706
+  (Bul-Değiştir ile 0 535 045 17 06 ve 905350451706 yazılarını aratıp değiştirmen yeterli.)
+  ===========================================================
+-->
+<nav><div class="wrap">
+  <a class="logo" href="#">Berfin Karakurt<span>.</span></a>
+  <div class="nl"><a href="#hizmetler">Hizmetler</a><a href="#surec">Nasıl çalışıyorum</a><a href="#isler">İşlerim</a><a href="#hakkimda">Hakkımda</a></div>
+  <a class="btn" href="#iletisim" style="min-height:40px;padding:0 16px;font-size:15px">Ücretsiz kontrol iste</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <h1>İşletmenize <em>telefonda düzgün çalışan</em> ve Google'da bulunan bir web sitesi.</h1>
+    <p class="lead">Ben Berfin Karakurt, bilgisayar mühendisiyim. Bahçelievler, Yenibosna ve çevresindeki kuaförlere, kliniklere, kafelere ve atölyelere sade, hızlı ve müşteriyi doğrudan WhatsApp'a ya da randevuya götüren siteler yapıyorum.</p>
+    <div class="cta">
+      <a class="btn" href="#iletisim">Sitemi ücretsiz kontrol et</a>
+      <a class="btn alt" href="https://wa.me/905350451706" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
+    </div>
+    <p class="small">Sitesi olmayanlara ücretsiz taslak, sitesi olanlara 1 sayfalık ücretsiz kontrol raporu. Ücret ya da taahhüt yok.</p>
+  </div>
+  <div class="pic" aria-hidden="true">
+    <div class="phone"><div class="scr">
+      <div class="top"><b>Kuaför Salonu</b><i>Bahçelievler · Açık 09:00–20:00</i></div>
+      <div class="bar"></div><div class="bar s"></div>
+      <div class="card"></div><div class="card"></div>
+      <div class="wa">WhatsApp'tan randevu al</div>
+    </div></div>
+    <div class="rep">
+      <h3>Site kontrol raporu</h3>
+      <ul>
+        <li><span class="ck">✓</span>Telefonda düzgün açılıyor</li>
+        <li><span class="ck">✓</span>Google Haritalar'a bağlı</li>
+        <li><span class="ck x">!</span>WhatsApp butonu çalışmıyor</li>
+        <li><span class="ck x">!</span>Fiyatlar ve saatler yok</li>
+      </ul>
+    </div>
+  </div>
+</div></header>
+
+<section class="w" id="hizmetler"><div class="wrap">
+  <h2>Neler yapıyorum</h2>
+  <p class="sub">Küçük işletmenin ihtiyacı büyük bir ajans sitesi değil. Müşteri sizi bulsun, ne yaptığınızı görsün ve tek tıkla ulaşsın.</p>
+  <div class="grid3">
+    <div class="svc"><div class="n">1</div><h3>Yeni web sitesi</h3><p>Hizmetler, fiyatlar, çalışma saatleri, fotoğraflar ve harita. Telefonda düzgün görünen, hızlı açılan, sizin alan adınızda bir site.</p></div>
+    <div class="svc"><div class="n">2</div><h3>Site onarma ve yenileme</h3><p>Çalışmayan butonlar, eski kalmış yazılar, açılmayan sayfalar. Mevcut sitenizi düzeltir ya da günümüze uygun hâle getiririm.</p></div>
+    <div class="svc"><div class="n">3</div><h3>Randevu, sipariş ve Google</h3><p>WhatsApp'tan randevu ya da sipariş butonu, online form ve Google Haritalar kaydınızla bağlantı. Sizi arayan müşteri doğrudan size ulaşır.</p></div>
+  </div>
+</div></section>
+
+<section id="surec"><div class="wrap">
+  <h2>Nasıl çalışıyorum</h2>
+  <p class="sub">Önce ücretsiz bakarım, beğenirseniz devam ederiz.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Ücretsiz kontrol</h3><p>Sitenizi ya da Google kaydınızı inceler, eksikleri 1 sayfalık bir raporla gönderirim.</p></div>
+    <div class="step"><b>2</b><h3>Taslak</h3><p>Size özel bir taslak hazırlarım. Görmeden karar vermenize gerek yok.</p></div>
+    <div class="step"><b>3</b><h3>Yayın ve destek</h3><p>Siteyi alan adınızda yayına alırım; sonrasında bir değişiklik gerektiğinde doğrudan bana ulaşırsınız.</p></div>
+  </div>
+</div></section>
+
+<section class="w" id="isler"><div class="wrap">
+  <h2>İşlerim</h2>
+  <p class="sub">Yaptığım sitelerden örnekler.</p>
+  <div class="work">
+    <a class="wk" href="https://mbsgarment.com" target="_blank" rel="noopener">
+      <div class="im a">MBS Garment</div>
+      <div class="tx"><h3>Hazır giyim firması kurumsal sitesi</h3><p>Ürün kataloğu, dergi görünümlü koleksiyon sayfaları ve kumaş arşivi; arşive kumaş eklemek için yönetim paneli.</p><div class="tags"><span>React</span><span>Katalog</span><span>Yönetim paneli</span></div></div>
+    </a>
+    <a class="wk" href="#iletisim">
+      <div class="im b">Nuri Can</div>
+      <div class="tx"><h3>Grafik tasarımcı portfolyo sitesi</h3><p>Sokak ve genç bir dille hazırlanmış, işleri büyük görsellerle öne çıkaran kişisel portfolyo.</p><div class="tags"><span>Portfolyo</span><span>Tasarım</span></div></div>
+    </a>
+  </div>
+</div></section>
+
+<section id="hakkimda"><div class="wrap about">
+  <div>
+    <h2>Hakkımda</h2>
+    <p>Bilgisayar mühendisiyim ve bir tekstil firmasında ERP uzmanı olarak çalışıyorum. Yani hem yazılım tarafını hem de bir işletmenin günlük işleyişini, sipariş ve müşteri trafiğini yakından biliyorum.</p>
+    <p>Siteleri sizinle doğrudan konuşarak yaparım; aradaki ajans yok, ne istediğinizi bir kez anlatmanız yeterli.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>Bilgisayar Mühendisliği</b><span>Nevşehir Hacı Bektaş Veli Üniversitesi</span></div>
+    <div class="fact"><b>CS50 · Harvard</b><span>Bilgisayar bilimine giriş sertifikası, 2026</span></div>
+    <div class="fact"><b>C# with Microsoft</b><span>Developer sertifikası, 2026</span></div>
+    <div class="fact"><b>Konum</b><span>Yenibosna, Bahçelievler · yüz yüze görüşebiliriz</span></div>
+  </div>
+</div></section>
+
+<section class="w" id="iletisim"><div class="wrap contact">
+  <div>
+    <h2>Ücretsiz kontrol isteyin</h2>
+    <p class="sub" style="margin-bottom:0">İşletmenizin adını ve varsa sitenizi yazın, 1–2 gün içinde dönerim.</p>
+    <div class="cl">
+      <a href="https://wa.me/905350451706" target="_blank" rel="noopener">WhatsApp<small>0 535 045 17 06</small></a>
+      <a href="mailto:berfin.karakurt@yandex.com">E-posta<small>berfin.karakurt@yandex.com</small></a>
+    </div>
+  </div>
+  <form id="kontrolF">
+    <div><label for="f1">Adınız</label><input id="f1" name="ad" required autocomplete="name"></div>
+    <div><label for="f2">İşletmenizin adı</label><input id="f2" name="isletme" required></div>
+    <div><label for="f3">Siteniz (varsa)</label><input id="f3" name="site" placeholder="ör. isletmem.com"></div>
+    <div><label for="f4">Kısa not</label><textarea id="f4" name="not" placeholder="ör. Sitemiz telefonda bozuk görünüyor"></textarea></div>
+    <button class="btn" type="submit">WhatsApp'tan gönder</button>
+    <p class="small" style="margin:0">Gönder'e basınca yazdıklarınız hazır bir WhatsApp mesajı olarak açılır, siz sadece gönderirsiniz.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Berfin Karakurt · Web Geliştirici</span><span>Bahçelievler / İstanbul</span></div></footer>
+
+<a class="wa-float" href="https://wa.me/905350451706" target="_blank" rel="noopener" aria-label="WhatsApp'tan yaz"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
+
+<script>
+{
+  const f=document.getElementById("kontrolF");
+  f.addEventListener("submit",e=>{
+    e.preventDefault();const d=new FormData(f),g=k=>(d.get(k)||"").toString().trim();
+    const t="Merhaba Berfin Hanım, ücretsiz site kontrolü istiyorum.\nAdım: "+g("ad")+"\nİşletme: "+g("isletme")+(g("site")?"\nSite: "+g("site"):"")+(g("not")?"\nNot: "+g("not"):"");
+    location.href="https://wa.me/905350451706?text="+encodeURIComponent(t);
+  });
+}
+</script>
+</body>
+</html>
